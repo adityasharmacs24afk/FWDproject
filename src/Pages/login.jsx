@@ -1,8 +1,11 @@
 // src/Pages/login.jsx
 import React, { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Link } from "react-router-dom";
+
 import { supabase } from "../lib/supabaseClient";
 import "./login.css";
+
+
 
 export default function Login() {
   const [role, setRole] = useState("Investor");
@@ -212,9 +215,13 @@ export default function Login() {
             </button>
           </form>
 
-          <p className="bottom-text">
-            Don't have an account? <a href="/signup" className="signup-link">Sign Up</a>
-          </p>
+<p className="bottom-text">
+  Don't have an account?{" "}
+  <Link to="/signup" className="signup-link">
+    Sign Up
+  </Link>
+</p>
+
 
           <button className="btn-back" onClick={() => navigate("/")}>
             ← Back to Home
