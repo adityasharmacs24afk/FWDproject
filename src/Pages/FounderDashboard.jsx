@@ -481,7 +481,7 @@ const handleSubmit = async () => {
                 </div>
 
                 <div className="form-group">
-                  <label>Funding Goal (₹)</label>
+                  <label>Funding Goal ($)</label>
                   <input
                     type="number"
                     name="goal"
