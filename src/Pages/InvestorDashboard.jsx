@@ -151,7 +151,7 @@ const investments = investmentsData.map(inv => ({
   .map((inv, i) => ({
     id: inv.id ?? i + 1,
     type: 'Investment',
-    description: `Invested in "${inv.ideas?.title}"`,
+    description: `Invested in "₹{inv.ideas?.title}"`,
     amount: safeNumber(inv.amount),
     date: new Date(inv.created_at).toISOString().slice(0, 10)
   }));
@@ -243,15 +243,15 @@ const handleWithdraw = async (investmentId) => {
       <section className="summary-cards">
         <div className="card">
           <h3>Total Investment</h3>
-          <p className="amount">${portfolioData.totalInvestment.toLocaleString()}</p>
+          <p className="amount">₹{portfolioData.totalInvestment.toLocaleString()}</p>
         </div>
         <div className="card">
           <h3>Current Value</h3>
-          <p className="amount">${portfolioData.currentValue.toLocaleString()}</p>
+          <p className="amount">₹{portfolioData.currentValue.toLocaleString()}</p>
         </div>
         <div className="card gain">
           <h3>Total Gain</h3>
-          <p className="amount">${portfolioData.gain.toLocaleString()}</p>
+          <p className="amount">₹{portfolioData.gain.toLocaleString()}</p>
           <p className="percentage">+{portfolioData.gainPercentage}%</p>
         </div>
       </section>
@@ -314,14 +314,14 @@ const handleWithdraw = async (investmentId) => {
               <div key={idea.id} className="idea-card">
                 <div className="idea-header">
                   <h3>{idea.title}</h3>
-                  <span className={`idea-status ${idea.status.toLowerCase()}`}>{idea.status}</span>
+                  <span className={`idea-status ₹{idea.status.toLowerCase()}`}>{idea.status}</span>
                 </div>
                 <p className="founder"><strong>Founder:</strong> {idea.founder}</p>
                 <p className="category"><strong>Category:</strong> {idea.category}</p>
                 <div className="idea-footer">
                   <div className="invested-amount">
                     <p className="label">Invested</p>
-                    <p className="amount">${idea.investedAmount.toLocaleString()}</p>
+                    <p className="amount">₹{idea.investedAmount.toLocaleString()}</p>
                   </div>
                   <button className="btn-view-idea">View Details</button>
                 </div>
@@ -352,13 +352,13 @@ const handleWithdraw = async (investmentId) => {
   {portfolioData.investments.map(inv => (
     <tr key={inv.id}>
       <td>{inv.name}</td>
-      <td>${inv.amount.toLocaleString()}</td>
-      <td>${inv.currentValue.toLocaleString()}</td>
+      <td>₹{inv.amount.toLocaleString()}</td>
+      <td>₹{inv.currentValue.toLocaleString()}</td>
       <td className="gain-cell">
-        ${(inv.currentValue - inv.amount).toLocaleString()}
+        ₹{(inv.currentValue - inv.amount).toLocaleString()}
       </td>
       <td>
-        <span className={`status ${inv.status.toLowerCase()}`}>
+        <span className={`status ₹{inv.status.toLowerCase()}`}>
           {inv.status}
         </span>
       </td>
@@ -390,7 +390,7 @@ const handleWithdraw = async (investmentId) => {
                 <p className="description">{trans.description}</p>
               </div>
               <div className="transaction-amount">
-                <p className="amount">${trans.amount.toLocaleString()}</p>
+                <p className="amount">₹{trans.amount.toLocaleString()}</p>
                 <p className="date">{trans.date}</p>
               </div>
             </div>
