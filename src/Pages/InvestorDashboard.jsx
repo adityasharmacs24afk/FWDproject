@@ -243,15 +243,15 @@ const handleWithdraw = async (investmentId) => {
       <section className="summary-cards">
         <div className="card">
           <h3>Total Investment</h3>
-          <p className="amount">${portfolioData.totalInvestment.toLocaleString()}</p>
+          <p className="amount">₹{portfolioData.totalInvestment.toLocaleString()}</p>
         </div>
         <div className="card">
           <h3>Current Value</h3>
-          <p className="amount">${portfolioData.currentValue.toLocaleString()}</p>
+          <p className="amount">₹{portfolioData.currentValue.toLocaleString()}</p>
         </div>
         <div className="card gain">
           <h3>Total Gain</h3>
-          <p className="amount">${portfolioData.gain.toLocaleString()}</p>
+          <p className="amount">₹{portfolioData.gain.toLocaleString()}</p>
           <p className="percentage">+{portfolioData.gainPercentage}%</p>
         </div>
       </section>
