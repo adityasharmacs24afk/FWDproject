@@ -190,7 +190,7 @@ export default function Visitor() {
       <div key={idea.id} className="idea-card">
         <h3>{idea.title}</h3>
         <p className="industry-tag">{idea.industry}</p>
-        <p className="summary">{idea.description?.slice(0, 140) ?? ""}</p>
+        <p className="summary">{idea.description}</p>
 
         <div
           style={{
@@ -210,7 +210,7 @@ export default function Visitor() {
 
             <div style={{ display: "flex", gap: 6, alignItems: "center" }}>
               <button
-                className={`vote-btn up ${myVote === 1 ? "active" : ""}`}
+                className={`view-btn ${myVote === 1 ? "active" : ""}`}
                 onClick={() => handleVote(idea.id, myVote === 1 ? 0 : 1)}
                 aria-label="Upvote"
               >
@@ -219,7 +219,7 @@ export default function Visitor() {
               <span>{counts.upvotes}</span>
 
               <button
-                className={`vote-btn down ${myVote === -1 ? "active" : ""}`}
+                className={`view-btn ${myVote === -1 ? "active" : ""}`}
                 onClick={() => handleVote(idea.id, myVote === -1 ? 0 : -1)}
                 aria-label="Downvote"
               >
@@ -228,7 +228,7 @@ export default function Visitor() {
               <span>{counts.downvotes}</span>
 
               <span style={{ marginLeft: 10, fontWeight: 600 }}>
-                Score: {counts.score}
+                Votes: {counts.score}
               </span>
             </div>
           </div>

@@ -70,7 +70,7 @@ export default function Reports() {
           <h1>Investment Reports</h1>
           <p>Analyze your investments and performance</p>
         </div>
-        <button className="btn-secondary" onClick={() => navigate(-1)}>
+        <button className="btn-view-idea" onClick={() => navigate(-1)}>
           ← Back
         </button>
       </header>
